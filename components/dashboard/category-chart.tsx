@@ -12,16 +12,28 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCurrency } from '@/lib/format'
 import type { Transaction } from '@/types/database'
 
-const COLORS = [
+const EXPENSE_COLORS = [
+  '#ef4444',
+  '#f97316',
+  '#f59e0b',
+  '#ec4899',
+  '#8b5cf6',
+  '#a78bfa',
+  '#fb923c',
+  '#e879f9',
+  '#6b7280',
+]
+
+const INCOME_COLORS = [
   '#3b82f6',
   '#10b981',
-  '#f59e0b',
-  '#ef4444',
-  '#8b5cf6',
-  '#ec4899',
+  '#06b6d4',
+  '#22c55e',
+  '#0ea5e9',
+  '#6366f1',
   '#14b8a6',
-  '#f97316',
-  '#6b7280',
+  '#84cc16',
+  '#60a5fa',
 ]
 
 interface CategoryChartProps {
@@ -75,9 +87,10 @@ export function CategoryChart({ transactions, type = 'expense' }: CategoryChartP
               paddingAngle={2}
               dataKey="value"
             >
-              {data.map((_, index) => (
-                <Cell key={index} fill={COLORS[index % COLORS.length]} />
-              ))}
+              {data.map((_, index) => {
+                const palette = type === 'income' ? INCOME_COLORS : EXPENSE_COLORS
+                return <Cell key={index} fill={palette[index % palette.length]} />
+              })}
             </Pie>
             <Tooltip
               formatter={(value) => [formatCurrency(Number(value)), 'Total']}
