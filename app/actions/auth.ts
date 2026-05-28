@@ -16,26 +16,23 @@ export async function login(prevState: { error: string } | null, formData: FormD
   redirect('/dashboard')
 }
 
-export async function register(prevState: { error: string } | null, formData: FormData) {
+type RegisterState = { error?: string; needsVerification?: boolean; email?: string } | null
+
+export async function register(prevState: RegisterState, formData: FormData): Promise<RegisterState> {
   const supabase = await createClient()
 
+  const email = formData.get('email') as string
   const password = formData.get('password') as string
   const confirmPassword = formData.get('confirmPassword') as string
 
-  if (password !== confirmPassword) {
-    return { error: 'As senhas não conferem.' }
-  }
+  if (password !== confirmPassword) return { error: 'As senhas não conferem.' }
+  if (password.length < 6) return { error: 'A senha deve ter pelo menos 6 caracteres.' }
 
-  if (password.length < 6) {
-    return { error: 'A senha deve ter pelo menos 6 caracteres.' }
-  }
-
-  const { error } = await supabase.auth.signUp({
-    email: formData.get('email') as string,
-    password,
-  })
+  const { data, error } = await supabase.auth.signUp({ email, password })
 
   if (error) return { error: error.message }
+
+  if (!data.session) return { needsVerification: true, email }
 
   redirect('/dashboard')
 }

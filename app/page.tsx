@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { ThemeToggle } from '@/components/theme-toggle'
 import {
   BarChart3,
   Shield,
@@ -61,7 +62,8 @@ export default function LandingPage() {
             </div>
             <span className="font-bold text-lg tracking-tight">FinanceApp</span>
           </div>
-          <nav className="flex items-center gap-3">
+          <nav className="flex items-center gap-2">
+            <ThemeToggle />
             <Link
               href="/login"
               className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}

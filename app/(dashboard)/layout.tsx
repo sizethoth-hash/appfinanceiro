@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { Sidebar } from '@/components/layout/sidebar'
 import { UserMenu } from '@/components/layout/user-menu'
 import { MobileNav } from '@/components/layout/mobile-nav'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function DashboardLayout({
   children,
@@ -27,7 +28,10 @@ export default async function DashboardLayout({
               Gestão Financeira
             </span>
           </div>
-          <UserMenu email={user.email!} />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <UserMenu email={user.email!} />
+          </div>
         </header>
         <main className="flex-1 p-4 sm:p-6 bg-background">{children}</main>
       </div>
