@@ -6,6 +6,10 @@ import type { Category, TransactionType } from '@/types/database'
 
 type ActionResult = { error: string } | { success: true }
 
+function parseAmount(raw: string): number {
+  return parseFloat(raw.trim().replace(',', '.'))
+}
+
 export async function createTransaction(
   prevState: ActionResult | null,
   formData: FormData
@@ -20,7 +24,7 @@ export async function createTransaction(
   const { error } = await supabase.from('transactions').insert({
     user_id: user.id,
     description: formData.get('description') as string,
-    amount: parseFloat(formData.get('amount') as string),
+    amount: parseAmount(formData.get('amount') as string),
     date: formData.get('date') as string,
     type: formData.get('type') as TransactionType,
     category: formData.get('category') as Category,
@@ -49,7 +53,7 @@ export async function updateTransaction(
     .from('transactions')
     .update({
       description: formData.get('description') as string,
-      amount: parseFloat(formData.get('amount') as string),
+      amount: parseAmount(formData.get('amount') as string),
       date: formData.get('date') as string,
       type: formData.get('type') as TransactionType,
       category: formData.get('category') as Category,
